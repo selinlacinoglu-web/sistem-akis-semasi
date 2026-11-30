@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sistemler Arası Ürün &amp; Sipariş Akış Şeması</title>
+  <title>Ideasoft merkezli akış</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -12,17 +12,15 @@
       --bg0: #0c1220;
       --bg1: #132037;
       --panel: rgba(18, 32, 54, 0.88);
-      --panel-solid: #15243a;
       --line: rgba(148, 178, 210, 0.28);
       --text: #e8eef7;
       --muted: #93a4bb;
       --yayin: #3db8a0;
       --eticaret: #4d8dff;
       --depo: #e0a045;
-      --cms: #9b8cff;
-      --rapor: #45c4d8;
       --muhasebe: #e07878;
       --open: #f0c14d;
+      --manual: #d4a574;
       --ink: #071018;
     }
 
@@ -32,9 +30,9 @@
       font-family: "DM Sans", system-ui, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(900px 500px at 8% -10%, rgba(61, 184, 160, 0.18), transparent 55%),
-        radial-gradient(800px 480px at 92% 0%, rgba(77, 141, 255, 0.16), transparent 50%),
-        radial-gradient(700px 420px at 70% 100%, rgba(224, 160, 69, 0.12), transparent 45%),
+        radial-gradient(900px 500px at 12% -8%, rgba(77, 141, 255, 0.2), transparent 55%),
+        radial-gradient(800px 480px at 90% 5%, rgba(61, 184, 160, 0.14), transparent 50%),
+        radial-gradient(700px 420px at 60% 100%, rgba(224, 120, 120, 0.1), transparent 45%),
         linear-gradient(165deg, var(--bg0), var(--bg1) 55%, #0e1828);
       min-height: 100vh;
       line-height: 1.45;
@@ -57,36 +55,79 @@
       padding: 2rem 1.25rem 4rem;
     }
 
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      animation: rise 0.6s ease both;
+    }
+
+    .nav a {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav a:hover { color: var(--text); border-color: rgba(232,238,247,0.35); }
+    .nav a.current {
+      color: var(--ink);
+      background: #d7e6f7;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
     header.hero {
       display: grid;
       gap: 0.75rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       animation: rise 0.7s ease both;
     }
 
     header.hero .brand {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
       letter-spacing: -0.02em;
       line-height: 1.05;
     }
 
     header.hero .brand em {
       font-style: italic;
-      color: var(--yayin);
+      color: var(--eticaret);
     }
 
     header.hero p {
-      max-width: 62ch;
+      max-width: 68ch;
       color: var(--muted);
       font-size: 1.02rem;
+    }
+
+    .diff {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .diff span {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 1.25rem 0 1.5rem;
+      margin: 1.25rem 0 1.25rem;
       animation: rise 0.7s ease 0.08s both;
     }
 
@@ -132,11 +173,6 @@
       display: inline-block;
     }
 
-    .legend .dash { background: repeating-linear-gradient(90deg, var(--open) 0 4px, transparent 4px 7px); height: 3px; }
-    .legend .solid-mail { background: var(--eticaret); }
-    .legend .solid-svc { background: var(--depo); }
-    .legend .solid-all { background: var(--rapor); }
-
     .board {
       position: relative;
       border: 1px solid var(--line);
@@ -170,19 +206,12 @@
       z-index: 1;
     }
 
-    .node {
-      cursor: pointer;
-      transition: filter 0.2s;
-    }
-
+    .node { cursor: pointer; }
     .node:hover .node-bg,
-    .node.focus .node-bg {
-      filter: brightness(1.12);
-    }
-
+    .node.focus .node-bg { filter: brightness(1.12); }
     .node.dim { opacity: 0.28; }
     .edge.dim { opacity: 0.12; }
-    .edge.hl { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+    .edge.hl { opacity: 1; }
 
     .edge path {
       fill: none;
@@ -190,18 +219,15 @@
       stroke-linecap: round;
     }
 
-    .edge.svc path { stroke-dasharray: none; }
     .edge.mail path { stroke-dasharray: 6 5; }
-    .edge.open path { stroke-dasharray: 2 6; stroke-width: 2; }
+    .edge.manual path { stroke-dasharray: 3 5; }
+    .edge.open path { stroke-dasharray: 2 6; }
     .edge.pulse path {
       stroke-dasharray: 8 10;
       animation: dash 1.4s linear infinite;
     }
 
-    @keyframes dash {
-      to { stroke-dashoffset: -36; }
-    }
-
+    @keyframes dash { to { stroke-dashoffset: -36; } }
     @keyframes rise {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: none; }
@@ -209,7 +235,7 @@
 
     .panels {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 1rem;
       margin-top: 1.25rem;
       animation: rise 0.75s ease 0.22s both;
@@ -224,7 +250,7 @@
       border-radius: 16px;
       background: var(--panel);
       padding: 1.1rem 1.15rem 1.2rem;
-      min-height: 220px;
+      min-height: 240px;
     }
 
     .card h2 {
@@ -243,10 +269,7 @@
       font-weight: 400;
     }
 
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
 
     .card ul {
       margin: 0.6rem 0 0 1.05rem;
@@ -273,17 +296,14 @@
       display: inline-block;
     }
 
-    .steps {
-      display: grid;
-      gap: 0.65rem;
-    }
+    .steps { display: grid; gap: 0.55rem; }
 
     .step {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 0.7rem;
       align-items: start;
-      padding: 0.65rem 0.7rem;
+      padding: 0.6rem 0.7rem;
       border-radius: 12px;
       border: 1px solid transparent;
       background: rgba(255,255,255,0.02);
@@ -310,100 +330,35 @@
 
     .step strong {
       display: block;
-      font-size: 0.92rem;
-      margin-bottom: 0.15rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
     }
 
-    .fields {
+    .step span { font-size: 0.84rem; color: var(--muted); }
+
+    .open-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
       margin-top: 1.25rem;
       animation: rise 0.75s ease 0.28s both;
     }
 
-    .fields > h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.7rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .fields > p {
-      color: var(--muted);
-      margin-bottom: 1rem;
-      max-width: 70ch;
-    }
-
-    .field-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.55rem;
-    }
-
-    .field {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0.7rem 0.8rem;
-      background: rgba(12, 20, 34, 0.55);
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-
-    .field.hidden { display: none; }
-
-    .field .name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    .field .meta {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-top: 0.45rem;
-    }
-
-    .tag {
-      font-size: 0.68rem;
-      padding: 0.12rem 0.4rem;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-
-    .tag.yayin { border-color: color-mix(in srgb, var(--yayin) 55%, transparent); color: var(--yayin); }
-    .tag.satis { border-color: color-mix(in srgb, var(--eticaret) 55%, transparent); color: var(--eticaret); }
-    .tag.stok { border-color: color-mix(in srgb, var(--depo) 55%, transparent); color: var(--depo); }
-    .tag.analitik { border-color: color-mix(in srgb, var(--rapor) 55%, transparent); color: var(--rapor); }
-    .tag.content { border-color: color-mix(in srgb, var(--cms) 55%, transparent); color: #c4bbff; }
-    .tag.muhasebe { border-color: color-mix(in srgb, var(--muhasebe) 55%, transparent); color: #f0a0a0; }
-
     .open-note {
-      margin-top: 1.25rem;
       border: 1px dashed color-mix(in srgb, var(--open) 55%, transparent);
       background: rgba(240, 193, 77, 0.07);
       border-radius: 16px;
       padding: 1rem 1.1rem;
-      animation: rise 0.75s ease 0.32s both;
     }
 
     .open-note h3 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--open);
       margin-bottom: 0.35rem;
     }
 
-    .open-note p { color: var(--muted); max-width: 75ch; }
+    .open-note p { color: var(--muted); font-size: 0.92rem; }
 
     footer {
       margin-top: 2rem;
@@ -416,163 +371,148 @@
 <body>
   <div class="noise" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="nav" aria-label="Senaryolar" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;animation:rise 0.6s ease both">
-      <a href="index.html" class="current" style="text-decoration:none;border:1px solid var(--line);background:#d7e6f7;color:var(--ink);padding:0.4rem 0.85rem;border-radius:999px;font-size:0.82rem;font-weight:600">Senaryo 1 · Kaynak → çoklu sistem</a>
-      <a href="senaryo-2.html" style="text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--muted);padding:0.4rem 0.85rem;border-radius:999px;font-size:0.82rem">Senaryo 2 · Ideasoft merkezli</a>
-    </nav>
-
     <header class="hero">
-      <div class="brand">Ürün yaşam döngüsü <em>sistem akışı</em></div>
+      <div class="brand">Ideasoft <em>merkezli</em> operasyon akışı</div>
       <p>
-        Yayın veri şemasından tanımlanan ürünün depo (FiCommerce), e-ticaret, muhasebe ve raporlama
-        sistemlerine dağılımı; stok/sipariş geri akışları ile birlikte.
+        Yayın/ürün tanımı bağımsız uygulamada kalır; satış tarafı Ideasoft admin’e elle taşınır.
+        Master data, sipariş, paketleme ve tahsilat Ideasoft üzerinden depo ve muhasebeye akar.
       </p>
+      <div class="diff">
+        <span>Satış girişi: elle (admin)</span>
+        <span>Master data: Ideasoft → FiCommerce</span>
+        <span>Stok: bağımsız + Ideasoft’ta elle mal kabul</span>
+        <span>Sipariş / iade: Ideasoft orkestre eder</span>
+      </div>
     </header>
 
     <div class="toolbar" role="tablist" aria-label="Akış görünümü">
       <button class="chip active" data-view="all">Tüm akış</button>
       <button class="chip" data-view="tanim">1 · Ürün tanımı</button>
-      <button class="chip" data-view="stok">2 · Stok / depo</button>
-      <button class="chip" data-view="satis">3 · Satışa açma</button>
-      <button class="chip" data-view="siparis">4 · Sipariş &amp; sevkiyat</button>
-      <button class="chip" data-view="muhasebe">5 · Muhasebe</button>
-      <button class="chip" data-view="analitik">6 · Analitik</button>
+      <button class="chip" data-view="master">2 · Master data</button>
+      <button class="chip" data-view="stok">3 · Stok / mal kabul</button>
+      <button class="chip" data-view="siparis">4 · Sipariş &amp; paketleme</button>
+      <button class="chip" data-view="muhasebe">5 · Tahsilat</button>
+      <button class="chip" data-view="iade">6 · İade</button>
     </div>
 
     <div class="legend">
-      <span><i class="solid-svc" style="background:var(--depo)"></i> Servis / API</span>
-      <span><i class="solid-mail" style="background:var(--eticaret)"></i> Mail + panel (manuel)</span>
-      <span><i class="solid-all" style="background:var(--rapor)"></i> Sürekli telemetri</span>
-      <span><i class="dash"></i> Açık konu / opsiyon</span>
+      <span><i style="background:var(--eticaret)"></i> Servis / API</span>
+      <span><i style="background:var(--manual); background-image:repeating-linear-gradient(90deg,#d4a574 0 4px,transparent 4px 7px)"></i> Elle giriş (admin / mal kabul)</span>
+      <span><i style="background:var(--open); background-image:repeating-linear-gradient(90deg,#f0c14d 0 3px,transparent 3px 7px)"></i> Açık konu</span>
     </div>
 
     <div class="board">
-      <svg class="flow-svg" viewBox="0 0 1100 620" role="img" aria-label="Sistemler arası akış şeması">
+      <svg class="flow-svg" viewBox="0 0 1100 640" role="img" aria-label="Senaryo 2 akış şeması">
         <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9eb4cc" />
-          </marker>
-          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3db8a0" />
-          </marker>
-          <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#4d8dff" />
           </marker>
-          <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#e0a045" />
           </marker>
-          <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#e07878" />
           </marker>
-          <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#45c4d8" />
+          <marker id="a-manual" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#d4a574" />
+          </marker>
+          <marker id="a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f0c14d" />
           </marker>
           <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35" />
           </filter>
         </defs>
 
-        <!-- Edges -->
         <g class="edges">
-          <!-- Yayın -> Depo (stok kolonları) -->
-          <g class="edge pulse svc" data-flows="tanim stok" style="color:var(--depo)">
-            <path d="M 290 145 C 360 145, 390 145, 460 145" stroke="#e0a045" marker-end="url(#arrow-amber)" />
-            <text x="355" y="132" fill="#e0a045" font-size="11" text-anchor="middle">Stok kolonları · mail veya servis</text>
+          <!-- Yayın app → Ideasoft (elle satış alanları) -->
+          <g class="edge pulse manual" data-flows="tanim" style="color:var(--manual)">
+            <path d="M 250 130 C 340 130, 400 200, 430 250" stroke="#d4a574" marker-end="url(#a-manual)" />
+            <text x="300" y="165" fill="#d4a574" font-size="11">Satış alanları · elle admin girişi</text>
           </g>
 
-          <!-- Yayın -> E-ticaret (satış) -->
-          <g class="edge pulse mail" data-flows="tanim satis" style="color:var(--eticaret)">
-            <path d="M 230 195 C 230 280, 230 300, 280 340" stroke="#4d8dff" marker-end="url(#arrow-blue)" />
-            <text x="175" y="285" fill="#8fb4ff" font-size="11" text-anchor="middle">Satış kolonları</text>
-            <text x="175" y="300" fill="#8fb4ff" font-size="10" text-anchor="middle">mail → panel girişi</text>
+          <!-- Ideasoft → FiCommerce master data -->
+          <g class="edge pulse" data-flows="tanim master" style="color:var(--eticaret)">
+            <path d="M 620 280 C 700 240, 760 200, 800 160" stroke="#4d8dff" marker-end="url(#a-blue)" />
+            <text x="740" y="215" fill="#8fb4ff" font-size="11">Yeni ürün → master data</text>
           </g>
 
-          <!-- E-ticaret -> Muhasebe (ürün tanımı) -->
-          <g class="edge mail" data-flows="tanim satis muhasebe" style="color:var(--muhasebe)">
-            <path d="M 520 380 C 600 380, 640 420, 700 455" stroke="#e07878" marker-end="url(#arrow-red)" />
-            <text x="600" y="405" fill="#f0a0a0" font-size="11">Satışa açılan ürün → muhasebe tanımı</text>
+          <!-- Bağımsız stok: mal kabul → Ideasoft elle -->
+          <g class="edge manual" data-flows="stok" style="color:var(--manual)">
+            <path d="M 780 200 C 720 280, 680 320, 620 340" stroke="#d4a574" marker-end="url(#a-manual)" />
+            <text x="760" y="290" fill="#d4a574" font-size="11">Mal kabul → Ideasoft stok (elle)</text>
           </g>
 
-          <!-- Depo stok girişi -> siteler -->
-          <g class="edge svc" data-flows="stok siparis" style="color:var(--depo)">
-            <path d="M 620 195 C 650 260, 620 300, 520 340" stroke="#e0a045" marker-end="url(#arrow-amber)" />
-            <text x="655" y="270" fill="#e0a045" font-size="11">Stok güncelleme (servis)</text>
+          <!-- Bağımsız depo stok (kendi içinde) -->
+          <g class="edge open" data-flows="stok" style="color:var(--open)">
+            <path d="M 900 95 C 970 95, 1000 120, 1000 155" stroke="#f0c14d" marker-end="url(#a-open)" />
+            <text x="1015" y="120" fill="#f0c14d" font-size="10">Bağımsız stok</text>
+            <text x="1015" y="134" fill="#f0c14d" font-size="10">(tarihçe? sanal?)</text>
           </g>
 
-          <!-- Sipariş: E-ticaret -> Depo -->
-          <g class="edge svc" data-flows="siparis" style="color:var(--eticaret)">
-            <path d="M 400 340 C 450 280, 500 240, 540 200" stroke="#4d8dff" marker-end="url(#arrow-blue)" />
-            <text x="510" y="255" fill="#8fb4ff" font-size="11" text-anchor="start">Sipariş çekme</text>
+          <!-- Sipariş: Ideasoft → depo paketleme -->
+          <g class="edge pulse" data-flows="siparis" style="color:var(--eticaret)">
+            <path d="M 650 310 C 720 310, 760 250, 800 200" stroke="#4d8dff" marker-end="url(#a-blue)" />
+            <text x="760" y="275" fill="#8fb4ff" font-size="11">Paketleme isteği</text>
           </g>
 
-          <!-- Sipariş status: Depo -> E-ticaret -->
-          <g class="edge svc" data-flows="siparis" style="color:var(--depo)">
-            <path d="M 480 180 C 430 230, 390 280, 360 330" stroke="#e0a045" marker-end="url(#arrow-amber)" />
-            <text x="365" y="245" fill="#e0a045" font-size="10">Statü güncelleme</text>
+          <!-- Statü: depo → Ideasoft -->
+          <g class="edge" data-flows="siparis iade" style="color:var(--depo)">
+            <path d="M 790 180 C 730 220, 690 260, 640 290" stroke="#e0a045" marker-end="url(#a-amber)" />
+            <text x="680" y="225" fill="#e0a045" font-size="10">Statü servisi</text>
           </g>
 
-          <!-- Sipariş anında: E-ticaret -> Muhasebe -->
-          <g class="edge svc" data-flows="siparis muhasebe" style="color:var(--muhasebe)">
-            <path d="M 430 410 C 520 470, 620 500, 710 500" stroke="#e07878" marker-end="url(#arrow-red)" />
-            <text x="560" y="495" fill="#f0a0a0" font-size="11">Sipariş → muhasebe (anlık)</text>
+          <!-- Sipariş → muhasebe tahsilat -->
+          <g class="edge pulse" data-flows="siparis muhasebe" style="color:var(--muhasebe)">
+            <path d="M 430 380 C 380 450, 360 500, 400 545" stroke="#e07878" marker-end="url(#a-red)" />
+            <text x="300" y="480" fill="#f0a0a0" font-size="11">Tahsilat / ödeme</text>
           </g>
 
-          <!-- Yayın -> CMS (açık) -->
-          <g class="edge open" data-flows="tanim" style="color:var(--open)">
-            <path d="M 250 90 C 320 40, 420 40, 500 70" stroke="#f0c14d" marker-end="url(#arrow)" />
-            <text x="380" y="38" fill="#f0c14d" font-size="11" text-anchor="middle">İçerik? (açık konu)</text>
+          <!-- İade: bireysel Ideasoft → FiCommerce durum sorgusu -->
+          <g class="edge pulse" data-flows="iade" style="color:var(--eticaret)">
+            <path d="M 640 270 C 720 200, 800 170, 850 155" stroke="#4d8dff" marker-end="url(#a-blue)" />
+            <text x="720" y="195" fill="#8fb4ff" font-size="11">Bireysel iade durumu → FiCommerce</text>
           </g>
 
-          <!-- Analytics fan-in -->
-          <g class="edge pulse" data-flows="analitik all" style="color:var(--rapor)">
-            <path d="M 200 160 C 120 220, 100 380, 180 520" stroke="#45c4d8" opacity="0.7" />
-            <path d="M 560 160 C 500 300, 360 420, 280 520" stroke="#45c4d8" opacity="0.55" />
-            <path d="M 400 390 C 360 450, 320 490, 280 520" stroke="#45c4d8" opacity="0.55" />
-            <path d="M 780 500 C 600 540, 420 540, 300 530" stroke="#45c4d8" opacity="0.55" marker-end="url(#arrow-cyan)" />
-            <path d="M 620 90 C 520 200, 380 420, 290 515" stroke="#45c4d8" opacity="0.4" />
-            <text x="150" y="450" fill="#45c4d8" font-size="11" transform="rotate(-55 150 450)">Her adımda telemetri</text>
+          <!-- Kurumsal iade açık -->
+          <g class="edge open" data-flows="iade" style="color:var(--open)">
+            <path d="M 520 400 C 560 480, 620 520, 700 540" stroke="#f0c14d" marker-end="url(#a-open)" />
+            <text x="620" y="525" fill="#f0c14d" font-size="11">Kurumsal iade · açık konu</text>
           </g>
         </g>
 
         <!-- Nodes -->
-        <g class="node" data-id="yayin" data-flows="tanim stok satis muhasebe analitik" filter="url(#soft)">
-          <rect class="node-bg" x="70" y="95" width="220" height="100" rx="16" fill="#12352f" stroke="#3db8a0" stroke-width="1.6" />
-          <text x="180" y="132" text-anchor="middle" fill="#3db8a0" font-size="12" font-weight="700">KAYNAK</text>
-          <text x="180" y="158" text-anchor="middle" fill="#e8eef7" font-size="16" font-weight="600">Yayın Veri Şeması</text>
-          <text x="180" y="178" text-anchor="middle" fill="#93a4bb" font-size="11">Ürünün ana tanım yeri</text>
+        <g class="node" data-id="yayin" data-flows="tanim" filter="url(#soft)">
+          <rect class="node-bg" x="60" y="70" width="230" height="110" rx="16" fill="#12352f" stroke="#3db8a0" stroke-width="1.6" />
+          <text x="175" y="108" text-anchor="middle" fill="#3db8a0" font-size="12" font-weight="700">YENİ UYGULAMA</text>
+          <text x="175" y="134" text-anchor="middle" fill="#e8eef7" font-size="15" font-weight="600">Yayın &amp; Ürün Tanımı</text>
+          <text x="175" y="156" text-anchor="middle" fill="#93a4bb" font-size="11">Bağımsız master kaynak</text>
         </g>
 
-        <g class="node" data-id="depo" data-flows="stok siparis analitik" filter="url(#soft)">
-          <rect class="node-bg" x="460" y="95" width="230" height="100" rx="16" fill="#3a2c16" stroke="#e0a045" stroke-width="1.6" />
-          <text x="575" y="132" text-anchor="middle" fill="#e0a045" font-size="12" font-weight="700">DEPO / SEVKİYAT</text>
-          <text x="575" y="158" text-anchor="middle" fill="#e8eef7" font-size="16" font-weight="600">FiCommerce</text>
-          <text x="575" y="178" text-anchor="middle" fill="#93a4bb" font-size="11">Stok, paketleme, kargo</text>
+        <g class="node" data-id="ideasoft" data-flows="tanim master stok siparis muhasebe iade" filter="url(#soft)">
+          <rect class="node-bg" x="400" y="250" width="260" height="130" rx="18" fill="#152a4a" stroke="#4d8dff" stroke-width="2" />
+          <text x="530" y="290" text-anchor="middle" fill="#4d8dff" font-size="12" font-weight="700">MERKEZ · E-TİCARET</text>
+          <text x="530" y="320" text-anchor="middle" fill="#e8eef7" font-size="18" font-weight="600">Ideasoft</text>
+          <text x="530" y="345" text-anchor="middle" fill="#93a4bb" font-size="11">Admin panel · sipariş · stok · orkestrasyon</text>
         </g>
 
-        <g class="node" data-id="cms" data-flows="tanim" filter="url(#soft)">
-          <rect class="node-bg" x="500" y="30" width="210" height="55" rx="14" fill="#2a2550" stroke="#9b8cff" stroke-width="1.4" stroke-dasharray="5 4" />
-          <text x="605" y="54" text-anchor="middle" fill="#c4bbff" font-size="12" font-weight="700">İçerik Yönetimi (CMS)</text>
-          <text x="605" y="72" text-anchor="middle" fill="#93a4bb" font-size="10">konum karar bekliyor</text>
+        <g class="node" data-id="depo" data-flows="master stok siparis iade" filter="url(#soft)">
+          <rect class="node-bg" x="760" y="80" width="230" height="110" rx="16" fill="#3a2c16" stroke="#e0a045" stroke-width="1.6" />
+          <text x="875" y="118" text-anchor="middle" fill="#e0a045" font-size="12" font-weight="700">DEPO</text>
+          <text x="875" y="144" text-anchor="middle" fill="#e8eef7" font-size="16" font-weight="600">FiCommerce</text>
+          <text x="875" y="166" text-anchor="middle" fill="#93a4bb" font-size="11">Master data · paket · iade</text>
         </g>
 
-        <g class="node" data-id="eticaret" data-flows="satis stok siparis muhasebe analitik" filter="url(#soft)">
-          <rect class="node-bg" x="280" y="340" width="240" height="100" rx="16" fill="#152a4a" stroke="#4d8dff" stroke-width="1.6" />
-          <text x="400" y="377" text-anchor="middle" fill="#4d8dff" font-size="12" font-weight="700">SATIŞ</text>
-          <text x="400" y="403" text-anchor="middle" fill="#e8eef7" font-size="16" font-weight="600">E-ticaret Platformu</text>
-          <text x="400" y="423" text-anchor="middle" fill="#93a4bb" font-size="11">Siteler · panel tanımı</text>
+        <g class="node" data-id="muhasebe" data-flows="muhasebe siparis" filter="url(#soft)">
+          <rect class="node-bg" x="360" y="545" width="220" height="70" rx="16" fill="#3a1f24" stroke="#e07878" stroke-width="1.6" />
+          <text x="470" y="575" text-anchor="middle" fill="#e07878" font-size="12" font-weight="700">FİNANS</text>
+          <text x="470" y="598" text-anchor="middle" fill="#e8eef7" font-size="15" font-weight="600">Muhasebe</text>
         </g>
 
-        <g class="node" data-id="muhasebe" data-flows="muhasebe siparis satis analitik" filter="url(#soft)">
-          <rect class="node-bg" x="710" y="455" width="220" height="95" rx="16" fill="#3a1f24" stroke="#e07878" stroke-width="1.6" />
-          <text x="820" y="492" text-anchor="middle" fill="#e07878" font-size="12" font-weight="700">FİNANS</text>
-          <text x="820" y="518" text-anchor="middle" fill="#e8eef7" font-size="16" font-weight="600">Muhasebe</text>
-          <text x="820" y="536" text-anchor="middle" fill="#93a4bb" font-size="11">Ürün + sipariş kayıtları</text>
-        </g>
-
-        <g class="node" data-id="rapor" data-flows="analitik all" filter="url(#soft)">
-          <rect class="node-bg" x="170" y="520" width="230" height="70" rx="16" fill="#123640" stroke="#45c4d8" stroke-width="1.6" />
-          <text x="285" y="550" text-anchor="middle" fill="#45c4d8" font-size="12" font-weight="700">ANALİTİK</text>
-          <text x="285" y="572" text-anchor="middle" fill="#e8eef7" font-size="15" font-weight="600">Raporlama Platformu</text>
+        <g class="node" data-id="kurumsal" data-flows="iade" filter="url(#soft)">
+          <rect class="node-bg" x="700" y="545" width="220" height="70" rx="16" fill="#3a3420" stroke="#f0c14d" stroke-width="1.4" stroke-dasharray="5 4" />
+          <text x="810" y="575" text-anchor="middle" fill="#f0c14d" font-size="12" font-weight="700">AÇIK KONU</text>
+          <text x="810" y="598" text-anchor="middle" fill="#e8eef7" font-size="14" font-weight="600">Kurumsal iade süreci</text>
         </g>
       </svg>
     </div>
@@ -580,14 +520,14 @@
     <div class="panels">
       <section class="card" id="detail">
         <h2>Seçili sistem</h2>
-        <div class="badge"><span class="dot" style="background:var(--yayin)"></span> Kaynak</div>
-        <h3>Yayın Veri Şeması</h3>
-        <p>Ürünün tek kaynaklı ana tanımı burada oluşur. Excel’deki tüm kolonlar doldurulur; kullanım amaçlarına göre hedef sistemlere dağıtılır.</p>
+        <div class="badge"><span class="dot" style="background:var(--eticaret)"></span> Merkez</div>
+        <h3>Ideasoft</h3>
+        <p>Bu senaryoda operasyonun orkestratörü. Satış ürünleri admin’e elle girilir; master data, sipariş, stok güncelleme ve tahsilat buradan akar.</p>
         <ul>
-          <li>SKU tüm akışlarda ortak anahtar</li>
-          <li>Stok kolonları → FiCommerce</li>
-          <li>Satış kolonları → e-ticaret (mail + panel)</li>
-          <li>Muhasebe alanları → e-ticaret üzerinden muhasebe</li>
+          <li>Yeni ürün → FiCommerce’e master data</li>
+          <li>Mal kabul sonrası stok elle güncellenir</li>
+          <li>Siparişte paketleme isteği + statü servisi</li>
+          <li>Tahsilat / ödeme → muhasebe</li>
         </ul>
       </section>
 
@@ -597,217 +537,138 @@
           <div class="step active" data-view="tanim">
             <div class="n">1</div>
             <div>
-              <strong>Ürün kaynakta tanımlanır</strong>
-              <span>Yayın veri şemasında tüm kolonlar doldurulur.</span>
+              <strong>Bağımsız ürün tanımı</strong>
+              <span>Yayın &amp; ürün uygulamasında tanımlanır; satış alanları Ideasoft admin’e elle girilir.</span>
             </div>
           </div>
-          <div class="step" data-view="stok">
+          <div class="step" data-view="master">
             <div class="n">2</div>
             <div>
-              <strong>Stok bilgisi FiCommerce’e gider</strong>
-              <span>Mail ile iletilebilir veya FiCommerce servisle çekebilir.</span>
-            </div>
-          </div>
-          <div class="step" data-view="satis">
-            <div class="n">3</div>
-            <div>
-              <strong>Satış bilgisi sitelere gider</strong>
-              <span>İlgili kullanıcılara mail; panelden ürün tanımı yapılır.</span>
-            </div>
-          </div>
-          <div class="step" data-view="muhasebe">
-            <div class="n">4</div>
-            <div>
-              <strong>Muhasebe ürün tanımı</strong>
-              <span>Satışa açılan ürün, e-ticaret üzerinden muhasebeye akar.</span>
+              <strong>Master data gönderimi</strong>
+              <span>Ideasoft, yeni ürünü FiCommerce’e master data olarak iletir.</span>
             </div>
           </div>
           <div class="step" data-view="stok">
-            <div class="n">5</div>
+            <div class="n">3</div>
             <div>
-              <strong>Depo stok girişi</strong>
-              <span>FiCommerce’e stok girilir; siteler servisle güncellenir.</span>
+              <strong>Bağımsız stok + elle mal kabul</strong>
+              <span>İki uygulama stoku ayrı yönetir; mal kabul oldukça Ideasoft’ta stok elle artırılır.</span>
             </div>
           </div>
           <div class="step" data-view="siparis">
+            <div class="n">4</div>
+            <div>
+              <strong>Sipariş &amp; paketleme</strong>
+              <span>Ideasoft depoya paketleme ister; FiCommerce statü servisiyle sipariş durumunu günceller.</span>
+            </div>
+          </div>
+          <div class="step" data-view="muhasebe">
+            <div class="n">5</div>
+            <div>
+              <strong>Tahsilat muhasebeye</strong>
+              <span>Sipariş anında tahsilat / ödeme bilgileri doğrudan muhasebeye gider.</span>
+            </div>
+          </div>
+          <div class="step" data-view="iade">
             <div class="n">6</div>
             <div>
-              <strong>Sipariş &amp; sevkiyat</strong>
-              <span>FiCommerce siparişi çeker, paketler, kargoya verir; statü siteye döner. Sipariş anında muhasebeye de akar.</span>
+              <strong>İade</strong>
+              <span>Bireysel iadede Ideasoft, durum sorgusunu FiCommerce’e gönderir. Kurumsal iade süreci açık.</span>
             </div>
           </div>
         </div>
       </section>
     </div>
 
-    <section class="fields">
-      <h2>Ürün tanım alanları</h2>
-      <p>Excel’deki kolonlar ve işaretlenen kullanım amaçları. Filtreleyerek hangi alanın hangi sisteme gittiğini görebilirsiniz.</p>
-      <div class="field-tabs">
-        <button class="chip active" data-filter="all">Tümü</button>
-        <button class="chip" data-filter="Yayın Üretim">Yayın Üretim</button>
-        <button class="chip" data-filter="Satış">Satış</button>
-        <button class="chip" data-filter="Stok / Sevkiyat">Stok / Sevkiyat</button>
-        <button class="chip" data-filter="Analitik Veri">Analitik</button>
-        <button class="chip" data-filter="Content">Content</button>
-        <button class="chip" data-filter="Muhasebe">Muhasebe</button>
-        <button class="chip" data-filter="unmapped">Atanmamış</button>
-      </div>
-      <div class="field-grid" id="fieldGrid"></div>
-    </section>
+    <div class="open-grid">
+      <aside class="open-note">
+        <h3>Açık · stok tarihçesi?</h3>
+        <p>
+          Ideasoft ve FiCommerce stokları bağımsız ilerliyor. Mal kabul Ideasoft’ta elle yapılıyor.
+          Her iki tarafta stok hareket tarihçesi tutulacak mı, yoksa yalnızca anlık bakiye mi yeterli?
+        </p>
+      </aside>
+      <aside class="open-note">
+        <h3>Açık · dijital / sanal stok</h3>
+        <p>
+          Dijital ürünlerde fiziksel mal kabul yok. Sanal stok Ideasoft’ta mı yönetilir, sınırsız mı sayılır,
+          yoksa yayın uygulamasından mı türetilir? Karar bekliyor.
+        </p>
+      </aside>
+      <aside class="open-note">
+        <h3>Açık · kurumsal iade</h3>
+        <p>
+          Bireysel iadede Ideasoft → FiCommerce durum sorgusu net. Kurumsal iadelerin hangi sistemden
+          başlayacağı, onay ve stok iadesinin nasıl işleyeceği henüz tanımlanmadı.
+        </p>
+      </aside>
+    </div>
 
-    <aside class="open-note">
-      <h3>Açık konu · içerik nerede?</h3>
-      <p>
-        Ürün görselleri, açıklama / tanıtım sayfası ve SEO alanları Excel’de çoğunlukla <strong style="color:var(--text)">Satış</strong>
-        amaçlı işaretli; Content kolonu ise şu an neredeyse boş. Bu alanların doğrudan e-ticaret panelinde mi,
-        yoksa ayrı bir içerik yönetim platformunda (CMS) mı tutulacağı henüz net değil — şemada CMS düğümü
-        kesik çizgiyle “karar bekliyor” olarak bırakıldı.
-      </p>
-    </aside>
-
-    <footer>Kaynak alan listesi: Ürün Tanım Bilgileri.xlsx · tek sayfa görsel akış</footer>
+    <footer>Ideasoft merkezli akış</footer>
   </div>
 
   <script>
     const systems = {
       yayin: {
-        badge: "Kaynak",
+        badge: "Yeni uygulama",
         color: "var(--yayin)",
-        title: "Yayın Veri Şeması",
-        body: "Ürünün tek kaynaklı ana tanımı burada oluşur. Excel’deki tüm kolonlar doldurulur; kullanım amaçlarına göre hedef sistemlere dağıtılır.",
+        title: "Yayın & Ürün Tanımı",
+        body: "Bağımsız geliştirilecek kaynak uygulama. Ürün burada tanımlanır; yalnızca satışla ilgili alanlar Ideasoft admin sayfasına elle aktarılır.",
         bullets: [
-          "SKU tüm akışlarda ortak anahtar",
-          "Stok kolonları → FiCommerce (mail veya servis)",
-          "Satış kolonları → e-ticaret (mail + panel)",
-          "Muhasebe alanları → e-ticaret üzerinden muhasebe"
+          "Yayın / ürün master kaydı burada yaşar",
+          "Satış alanları → Ideasoft admin (manuel)",
+          "Depo veya muhasebeye doğrudan bağlanmaz"
+        ]
+      },
+      ideasoft: {
+        badge: "Merkez · E-ticaret",
+        color: "var(--eticaret)",
+        title: "Ideasoft",
+        body: "Operasyonun orkestratörü. Satış ürünleri admin’e elle girilir; master data, sipariş, stok güncelleme ve tahsilat buradan akar.",
+        bullets: [
+          "Yeni ürün → FiCommerce master data",
+          "Mal kabul sonrası stok elle güncellenir",
+          "Siparişte paketleme isteği + statü servisi",
+          "Tahsilat / ödeme → muhasebe",
+          "Bireysel iade durumu sorgusu → FiCommerce"
         ]
       },
       depo: {
-        badge: "Depo / Sevkiyat",
+        badge: "Depo",
         color: "var(--depo)",
         title: "FiCommerce",
-        body: "Stok girişi ve sevkiyatın merkezi. Ürün stok kolonları kaynak uygulamadan gelir; siparişler sitelerden çekilir.",
+        body: "Ideasoft’tan master data alır. Kendi stok sürecini bağımsız yürütür; siparişte paketler, statü servisi sunar; bireysel iade durumunu döner.",
         bullets: [
-          "Opsiyon A: stok bilgisi mail ile iletilir",
-          "Opsiyon B: FiCommerce servisle çeker",
-          "Depoya stok girildikçe siteler servisle güncellenir",
-          "Sipariş → paketleme → kargo; statü siteye yazılır"
-        ]
-      },
-      eticaret: {
-        badge: "Satış",
-        color: "var(--eticaret)",
-        title: "E-ticaret Platformu",
-        body: "Satışa açılacak ürünlerin satış kolonları buraya gelir. Sistem ilgili kullanıcılara mail atar; kullanıcılar panelden ürünü tanımlar.",
-        bullets: [
-          "Satış kolonları kaynak uygulamadan",
-          "Mail bildirimi → panelden manuel tanım",
-          "Stok güncellemelerini depodan servisle alır",
-          "Sipariş anında muhasebeye iletir; ürün tanımı da muhasebeye akar"
+          "Master data Ideasoft’tan gelir",
+          "Stok Ideasoft’tan bağımsız ilerler",
+          "Paketleme isteği + statü güncelleme",
+          "Bireysel iade durum sorgusunu Ideasoft’tan alır ve yanıtlar"
         ]
       },
       muhasebe: {
         badge: "Finans",
         color: "var(--muhasebe)",
         title: "Muhasebe",
-        body: "İki giriş kanalı var: satışa açılan ürünlerin tanımı (e-ticaret üzerinden) ve sipariş oluştuğu anda gelen finansal kayıt.",
+        body: "Sipariş geldiğinde tahsilat ve ödeme bilgileri Ideasoft’tan doğrudan gelir. Ürün tanımı bu senaryoda Ideasoft üzerinden otomatik master olarak vurgulanmıyor; odak tahsilat.",
         bullets: [
-          "Ürün kartı: e-ticaret → muhasebe",
-          "Sipariş: siteden anlık iletişim",
-          "LT Stok kodu, üretim formatı, eski stok kodu vb. alanlar"
+          "Tahsilat / ödeme anlık akar",
+          "Sipariş finans kaydı Ideasoft kaynaklı"
         ]
       },
-      rapor: {
-        badge: "Analitik",
-        color: "var(--rapor)",
-        title: "Raporlama Platformu",
-        body: "Tüm sistemin her adımından veri akar: tanım, stok, satış, sipariş ve muhasebe olayları.",
-        bullets: [
-          "Yayın / sınıf / branş / seri gibi boyutlar",
-          "SKU ve BPID üzerinden birleşik izleme",
-          "Operasyonel ve satış metrikleri"
-        ]
-      },
-      cms: {
+      kurumsal: {
         badge: "Açık konu",
         color: "var(--open)",
-        title: "İçerik Yönetimi (CMS)",
-        body: "Görsel, açıklama ve SEO içeriklerinin CMS’te mi yoksa doğrudan satış platformunda mı yönetileceği henüz kararlaştırılmadı.",
+        title: "Kurumsal iade süreci",
+        body: "Kurumsal iadelerin başlangıç noktası, onay zinciri ve stok iadesinin Ideasoft / FiCommerce / muhasebe arasındaki dağılımı henüz net değil.",
         bullets: [
-          "Excel’de Content amaçlı işaretli alan az",
-          "ürün görseli / tanıtım sayfası şu an Satış altında",
-          "Karar sonrası oklar netleştirilecek"
+          "Başlangıç sistemi belirsiz",
+          "Stok iadesi ve fatura iptali açık",
+          "Bireysel iade modelinden ayrışabilir"
         ]
       }
     };
 
-    const fields = [
-      { name: "SKU", format: "", uses: ["Yayın Üretim", "Satış", "Stok / Sevkiyat", "Analitik Veri", "Content"] },
-      { name: "Set ürün mü", format: "E/H", uses: ["Satış", "Stok / Sevkiyat"] },
-      { name: "üretim yapan şirket", format: "çoktan seçmeli", uses: ["Analitik Veri"] },
-      { name: "yayın karşılığı var mı", format: "", uses: ["Yayın Üretim"] },
-      { name: "ISBN", format: "", uses: ["Yayın Üretim"] },
-      { name: "Dijital Ürün mü", format: "E/H", uses: ["Satış"] },
-      { name: "dijital ürün fiyat oranı", format: "", uses: ["Satış"] },
-      { name: "dijital ürün kdv oranu", format: "", uses: ["Satış"] },
-      { name: "dijital ISBN", format: "", uses: ["Yayın Üretim"] },
-      { name: "Ad / Fatura Adı", format: "", uses: ["Satış", "Stok / Sevkiyat"] },
-      { name: "Kısa Ad", format: "", uses: ["Satış"] },
-      { name: "Yayıncı Grup", format: "", uses: ["Analitik Veri"] },
-      { name: "Sınıf", format: "", uses: ["Analitik Veri"] },
-      { name: "Branş", format: "", uses: ["Analitik Veri"] },
-      { name: "Seri", format: "", uses: ["Analitik Veri"] },
-      { name: "Ana grubu", format: "", uses: ["Analitik Veri"] },
-      { name: "grubu", format: "", uses: ["Analitik Veri"] },
-      { name: "alt grubu", format: "", uses: ["Analitik Veri"] },
-      { name: "kategorisi", format: "", uses: ["Analitik Veri"] },
-      { name: "LT Stok kodu", format: "", uses: ["Satış", "Muhasebe"] },
-      { name: "ürün üretim formatı", format: "", uses: ["Muhasebe"] },
-      { name: "entegra ürün kategorisi", format: "", uses: [] },
-      { name: "marketplace yazar", format: "", uses: [] },
-      { name: "marketplace yaş grubu", format: "", uses: [] },
-      { name: "marketplace sınıf", format: "", uses: [] },
-      { name: "marketplace basım dili", format: "", uses: [] },
-      { name: "marketplace kitap içeriği", format: "", uses: [] },
-      { name: "marketplace basım yılı", format: "", uses: [] },
-      { name: "Temel Ürün (BPID)", format: "", uses: ["Analitik Veri"] },
-      { name: "Dijital Ürün Karşılığı", format: "", uses: ["Analitik Veri"] },
-      { name: "Eski Stok Kodu", format: "", uses: ["Muhasebe"] },
-      { name: "Qr Kodu Var mı", format: "E/H", uses: ["Yayın Üretim"] },
-      { name: "QR Kodu", format: "", uses: ["Yayın Üretim"] },
-      { name: "Sıra", format: "", uses: [] },
-      { name: "En düşük sipariş miktarı", format: "", uses: ["Satış"] },
-      { name: "Etiketler", format: "", uses: [] },
-      { name: "SEO", format: "", uses: [] },
-      { name: "SEO sayfa açıklama", format: "", uses: [] },
-      { name: "genişlik", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "yükseklik", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "uzunluk", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "desi", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "gramaj", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "1 paletteki ürün sayısı", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "kritik stok sınırı", format: "", uses: ["Stok / Sevkiyat"] },
-      { name: "özellikler", format: "", uses: ["Satış", "Content"] },
-      { name: "satış fiyatı", format: "", uses: ["Satış"] },
-      { name: "ürün görseli", format: "", uses: ["Satış"] },
-      { name: "tanıtım sayfası", format: "", uses: ["Satış"] },
-      { name: "ürün grupları", format: "", uses: ["Satış"] },
-      { name: "müşteri grubu ile sınırlandırma", format: "", uses: ["Satış"] },
-      { name: "set ürün içeriği", format: "", uses: ["Satış", "Stok / Sevkiyat"] }
-    ];
-
-    const tagClass = {
-      "Yayın Üretim": "yayin",
-      "Satış": "satis",
-      "Stok / Sevkiyat": "stok",
-      "Analitik Veri": "analitik",
-      "Content": "content",
-      "Muhasebe": "muhasebe"
-    };
-
     const detail = document.getElementById("detail");
-    const fieldGrid = document.getElementById("fieldGrid");
 
     function renderDetail(id) {
       const s = systems[id];
@@ -828,56 +689,26 @@
       document.querySelectorAll(".step").forEach(s => {
         s.classList.toggle("active", s.dataset.view === view);
       });
-
       document.querySelectorAll(".node").forEach(n => {
         const flows = (n.dataset.flows || "").split(/\s+/);
-        const show = view === "all" || flows.includes(view) || flows.includes("all");
+        const show = view === "all" || flows.includes(view);
         n.classList.toggle("dim", !show);
         n.classList.toggle("focus", show && view !== "all");
       });
-
       document.querySelectorAll(".edge").forEach(e => {
         const flows = (e.dataset.flows || "").split(/\s+/);
-        const show = view === "all" || flows.includes(view) || flows.includes("all");
+        const show = view === "all" || flows.includes(view);
         e.classList.toggle("dim", !show);
         e.classList.toggle("hl", show && view !== "all");
-      });
-    }
-
-    function renderFields(filter) {
-      fieldGrid.innerHTML = "";
-      fields.forEach(f => {
-        const unmapped = f.uses.length === 0;
-        const match =
-          filter === "all" ||
-          (filter === "unmapped" && unmapped) ||
-          f.uses.includes(filter);
-        if (!match) return;
-        const el = document.createElement("article");
-        el.className = "field";
-        el.innerHTML = `
-          <div class="name">${f.name}</div>
-          <div class="meta">${f.format ? "Format: " + f.format : "Serbest metin / tanımsız format"}</div>
-          <div class="tags">
-            ${
-              f.uses.length
-                ? f.uses.map(u => `<span class="tag ${tagClass[u] || ""}">${u}</span>`).join("")
-                : `<span class="tag">Atanmamış</span>`
-            }
-          </div>
-        `;
-        fieldGrid.appendChild(el);
       });
     }
 
     document.querySelectorAll(".toolbar .chip").forEach(btn => {
       btn.addEventListener("click", () => setView(btn.dataset.view));
     });
-
     document.querySelectorAll(".step").forEach(step => {
       step.addEventListener("click", () => setView(step.dataset.view));
     });
-
     document.querySelectorAll(".node").forEach(node => {
       node.addEventListener("click", () => {
         document.querySelectorAll(".node").forEach(n => n.classList.remove("focus"));
@@ -886,16 +717,7 @@
       });
     });
 
-    document.querySelectorAll(".field-tabs .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".field-tabs .chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-        renderFields(btn.dataset.filter);
-      });
-    });
-
-    renderDetail("yayin");
-    renderFields("all");
+    renderDetail("ideasoft");
     setView("all");
   </script>
 </body>
