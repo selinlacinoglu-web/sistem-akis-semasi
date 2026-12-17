@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>journey.js testleri</title>
+</head>
+<body>
+  <pre id="out">çalışıyor…</pre>
+  <script src="../journey.js"></script>
+  <script>
+    const out = [];
+    let failed = 0;
+    function ids(ctx) {
+      return Journey.buildStations(ctx).filter(s => s.active).map(s => s.id);
+    }
+    function assert(name, cond, detail) {
+      if (cond) out.push("PASS  " + name);
+      else { failed++; out.push("FAIL  " + name + (detail ? " — " + detail : "")); }
+    }
+    function same(a, b) {
+      return a.length === b.length && a.every((v, i) => v === b[i]);
+    }
+
+    try {
+      if (typeof Journey === "undefined") throw new Error("Journey tanımlı değil");
+
+      const fiziki = ids({ scenario: "yeni", productType: "fiziki", payment: "online", mixedHasPackage: false });
+      assert("yeni fiziki online hattı", same(fiziki, ["iam", "site", "odeme", "entegrator", "logo", "depo", "teslim"]), fiziki.join(","));
+
+      const dijital = ids({ scenario: "mevcut", productType: "dijital", payment: "havale", mixedHasPackage: false });
+      assert("dijitalde depo yok", !dijital.includes("depo"));
+      assert("dijitalde athena yok", !dijital.includes("athena"));
+      assert("dijitalde entitlement var", dijital.includes("entitlement"));
+
+      const paket = ids({ scenario: "mevcut", productType: "paket", payment: "online", mixedHasPackage: false });
+      assert("pakette entitlement", paket.includes("entitlement"));
+      assert("pakette athena", paket.includes("athena"));
+      assert("pakette depo yok", !paket.includes("depo"));
+
+      const karisik = ids({ scenario: "mevcut", productType: "karisik", payment: "online", mixedHasPackage: false });
+      assert("karışık depo", karisik.includes("depo"));
+      assert("karışık entitlement", karisik.includes("entitlement"));
+      assert("karışık athena yok", !karisik.includes("athena"));
+
+      const karisikPaket = ids({ scenario: "mevcut", productType: "karisik", payment: "online", mixedHasPackage: true });
+      assert("karışık+paket athena", karisikPaket.includes("athena"));
+
+      const akt = ids({ scenario: "aktivasyon", productType: "fiziki", payment: "online", mixedHasPackage: false });
+      assert("aktivasyonda ödeme yok", !akt.includes("odeme"));
+      assert("aktivasyonda logo yok", !akt.includes("logo"));
+      assert("aktivasyonda depo yok", !akt.includes("depo"));
+      assert("aktivasyon hattı", same(akt, ["iam", "aktivasyon", "merkezi", "entitlement"]), akt.join(","));
+
+      const aktPaket = ids({ scenario: "aktivasyon", productType: "paket", payment: "online", mixedHasPackage: false });
+      assert("aktivasyon paket athena", aktPaket.includes("athena"));
+
+      const iamYeni = Journey.stationDetail("iam", { scenario: "yeni", productType: "fiziki", payment: "online" });
+      assert("yeni müşteri IAM çıktısı kayıt içerir", /yeni/i.test(iamYeni.output));
+
+      const iamMevcut = Journey.stationDetail("iam", { scenario: "mevcut", productType: "fiziki", payment: "online" });
+      assert("mevcut müşteri IAM yeni kayıt demez", !/yeni kayıt/i.test(iamMevcut.output));
+    } catch (e) {
+      failed++;
+      out.push("FAIL  exception — " + e.message);
+    }
+
+    out.push(failed ? ("SONUÇ  " + failed + " hata") : "SONUÇ  tüm testler geçti");
+    document.getElementById("out").textContent = out.join("\n");
+    document.title = failed ? "FAIL" : "PASS";
+  </script>
+</body>
+</html>
