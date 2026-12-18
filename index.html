@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sipariş yolculuğu</title>
+  <title>Senaryo akışları</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #edf0f5;
+      --bg: #eef1f6;
       --surface: #fff;
-      --surface-2: #f5f7fa;
-      --ink: #111827;
-      --muted: #566074;
-      --line: #d2d8e3;
+      --surface-2: #f6f8fb;
+      --ink: #121826;
+      --muted: #5b667a;
+      --line: #d5dbe6;
       --accent: #1d4ed8;
-      --accent-soft: #dfe8fd;
+      --accent-soft: #e0e8fd;
+      --open: #b45309;
+      --open-bg: #fff7ed;
+      --open-line: #f6c27a;
       --ok: #15803d;
-      --ok-soft: #dff3e6;
-      --depo: #b45309;
-      --logo: #be123c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,129 +29,103 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .sayfa {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 16px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .ust { display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; align-items: flex-end; }
+    .sayfa { max-width: 1160px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 16px; }
     .etiket { font: 600 12px "JetBrains Mono", monospace; color: var(--muted); letter-spacing: .04em; }
-    h1 { font: 700 clamp(28px, 4.4vw, 44px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
-    .ozet { color: var(--muted); max-width: 62ch; margin-top: 8px; }
-    .kumanda { display: flex; flex-direction: column; gap: 10px; }
-    .secim { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .secim[hidden] { display: none; }
-    .secim-ad { font: 600 12px "JetBrains Mono", monospace; color: var(--muted); margin-right: 4px; }
-    .secim label { cursor: pointer; position: relative; }
-    .secim input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .secim span {
-      display: block; padding: 6px 12px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 500;
+    h1 { font: 700 clamp(28px, 4vw, 42px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+    .ozet { color: var(--muted); max-width: 70ch; }
+    .sekmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sekme {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 8px 14px; font: 600 13px Inter, sans-serif; cursor: pointer;
     }
-    .secim input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .secim input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sekme.aktif { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sekme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lejant { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .lejant span { display: inline-flex; align-items: center; gap: 6px; }
+    .lj { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); display: inline-block; }
+    .lj.acik { background: var(--open-bg); border-color: var(--open); border-style: dashed; }
+    .kart { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .kart-ust { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .kart-ust h2 { font: 700 20px "Bricolage Grotesque", sans-serif; }
     .dugmeler { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn {
-      font: 600 13.5px Inter, sans-serif; color: var(--ink); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+      padding: 8px 12px; font: 600 13px Inter, sans-serif; cursor: pointer;
     }
     .btn.ana { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn:disabled { opacity: .45; cursor: default; }
-    .hat-bolum { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 0 8px; }
-    .hat-ust { display: flex; justify-content: space-between; gap: 10px; padding: 0 18px 8px; flex-wrap: wrap; }
-    .hat-ust h2 { font: 700 15px "Bricolage Grotesque", sans-serif; }
-    .lejant { color: var(--muted); font-size: 12.5px; }
-    .hat-kap { overflow-x: auto; padding: 0 10px 6px; }
-    .hat { position: relative; display: grid; min-width: 860px; padding-top: 46px; }
+    .hat-kap { overflow-x: auto; padding-bottom: 4px; }
+    .hat { position: relative; display: grid; min-width: 720px; padding-top: 42px; gap: 0; }
     .hat::before {
-      content: ""; position: absolute; left: 6%; right: 6%; top: 60px; height: 2px; background: var(--line);
+      content: ""; position: absolute; left: 8%; right: 8%; top: 54px; height: 2px; background: var(--line);
     }
-    .hat-dolu { position: absolute; left: 6%; top: 60px; height: 2px; width: 0; background: var(--accent); transition: width .45s ease; }
-    .ist-btn {
-      appearance: none; border: 0; background: none; color: inherit; font: inherit; width: 100%;
-      padding: 0 4px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    .hat-dolu {
+      position: absolute; left: 8%; top: 54px; height: 2px; background: var(--accent); width: 0; transition: width .35s ease;
     }
-    .dugum { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
+    .jeton {
+      position: absolute; top: 6px; transform: translateX(-50%); background: var(--ink); color: #fff;
+      font: 600 11px "JetBrains Mono", monospace; padding: 4px 8px; border-radius: 8px; white-space: nowrap; transition: left .35s ease;
+    }
+    .jeton.acik { background: var(--open); }
+    .ist {
+      appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 4px 8px; text-align: center;
+    }
+    .dugum {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); z-index: 1;
+    }
     .ist.gecti .dugum { background: var(--muted); border-color: var(--muted); }
     .ist.aktif .dugum { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
-    .ist.kapali { opacity: .35; }
-    .ist-ad { font-size: 12.5px; font-weight: 600; min-height: 32px; }
-    .ist.aktif .ist-ad { color: var(--accent); }
-    .jeton {
-      position: absolute; top: 8px; z-index: 2; padding: 4px 10px; border-radius: 8px;
-      background: var(--ink); color: #fff; font: 600 12px "JetBrains Mono", monospace;
-      transform: translateX(-50%); transition: left .45s ease; white-space: nowrap;
+    .ist.acik .dugum {
+      background: var(--open-bg); border: 2px dashed var(--open); box-shadow: none;
     }
-    .govde { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; }
+    .ist.acik.aktif .dugum { box-shadow: 0 0 0 5px #fde68a; }
+    .ist-ad { font-size: 12.5px; font-weight: 600; min-height: 34px; }
+    .ist.aktif .ist-ad { color: var(--accent); }
+    .ist.acik.aktif .ist-ad { color: var(--open); }
+    .govde { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
     @media (max-width: 900px) { .govde { grid-template-columns: 1fr; } }
-    .tezgah, .kayit { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-    .tezgah h2 { font: 700 24px/1.15 "Bricolage Grotesque", sans-serif; margin: 6px 0; }
-    .sistem { font: 600 12px "JetBrains Mono", monospace; color: var(--accent); }
-    .panolar { display: grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr); gap: 10px; margin-top: 14px; }
-    @media (max-width: 700px) { .panolar { grid-template-columns: 1fr; } .ok { display: none; } }
-    .pano { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .pano h3 { font: 600 11.5px "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 8px; }
-    .ok { align-self: center; text-align: center; color: var(--muted); font-size: 20px; }
-    .kayit h2 { font: 700 17px "Bricolage Grotesque", sans-serif; margin-bottom: 10px; }
-    .kayit dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 12px; font-size: 13.5px; }
-    .kayit dt { color: var(--muted); }
-    .kayit dd { font-weight: 500; }
-    .not { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
-    footer { color: var(--muted); font-size: 12px; text-align: center; }
+    .pano { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .pano.acik { background: var(--open-bg); border-color: var(--open-line); }
+    .pano h3 { font: 600 11.5px "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 6px; }
+    .sistem { font: 600 12px "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 4px; }
+    .sistem.acik { color: var(--open); }
+    .tezgah h2, .talimat h2 { font: 700 22px "Bricolage Grotesque", sans-serif; margin: 4px 0 10px; }
+    .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .iki { grid-template-columns: 1fr; } }
+    .talimat ol { margin-left: 1.1rem; display: grid; gap: 6px; color: var(--muted); }
+    .talimat li.aktif { color: var(--ink); font-weight: 600; }
+    .talimat li.acik { color: var(--open); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="sayfa">
-    <header class="ust">
-      <div>
-        <div class="etiket">IdeaSoft merkezli operasyon</div>
-        <h1>Sipariş yolculuğu</h1>
-        <p class="ozet">Müşteri IAM’den geçer, sipariş IdeaSoft’ta oluşur, entegratör depo ve Logo’yu bağlar. Eğitim paketinde Athena kaydı da açılır.</p>
-      </div>
-      <div class="kumanda">
-        <div class="secim" id="senaryoSec">
-          <span class="secim-ad">Senaryo</span>
-          <label><input type="radio" name="scenario" value="yeni" checked /><span>Yeni müşteri</span></label>
-          <label><input type="radio" name="scenario" value="mevcut" /><span>Mevcut müşteri</span></label>
-          <label><input type="radio" name="scenario" value="aktivasyon" /><span>Kitap aktivasyonu</span></label>
-        </div>
-        <div class="secim">
-          <span class="secim-ad">Ürün</span>
-          <label><input type="radio" name="productType" value="fiziki" checked /><span>Fiziki kitap</span></label>
-          <label><input type="radio" name="productType" value="dijital" /><span>Dijital kitap</span></label>
-          <label><input type="radio" name="productType" value="paket" /><span>Eğitim paketi</span></label>
-          <label><input type="radio" name="productType" value="karisik" /><span>Karışık sepet</span></label>
-        </div>
-        <div class="secim" id="paketEk" hidden>
-          <span class="secim-ad">Sepet</span>
-          <label><input type="checkbox" id="mixedHasPackage" /><span>Eğitim paketi de var</span></label>
-        </div>
-        <div class="secim" id="odemeSec">
-          <span class="secim-ad">Ödeme</span>
-          <label><input type="radio" name="payment" value="online" checked /><span>Online kart</span></label>
-          <label><input type="radio" name="payment" value="havale" /><span>Havale/EFT</span></label>
-        </div>
-        <div class="secim">
-          <span class="secim-ad">Kanal</span>
-          <label><input type="radio" name="channel" value="b2c" checked /><span>B2C</span></label>
-          <label><input type="radio" name="channel" value="b2b" /><span>B2B</span></label>
+    <header>
+      <div class="etiket">IdeaSoft merkezli operasyon</div>
+      <h1>Senaryo akışları</h1>
+      <p class="ozet">Her senaryo ayrı ele alınır. Amber / sarı istasyonlar henüz netleşmemiş açık noktalardır. Sağ panel aynı adımların uygulama talimatı taslağıdır.</p>
+    </header>
+
+    <nav class="sekmeler" id="sekmeler" aria-label="Senaryolar"></nav>
+    <div class="lejant">
+      <span><i class="lj"></i> Netleşmiş adım</span>
+      <span><i class="lj acik"></i> Açık nokta</span>
+    </div>
+
+    <section class="kart">
+      <div class="kart-ust">
+        <div>
+          <div class="etiket" id="senaryoEtiket">Senaryo</div>
+          <h2 id="senaryoBaslik">—</h2>
+          <p class="ozet" id="senaryoOzet"></p>
         </div>
         <div class="dugmeler">
-          <button class="btn ana" id="baslat" type="button">Yolculuğu başlat</button>
+          <button class="btn ana" id="baslat" type="button">Başlat</button>
           <button class="btn" id="geri" type="button">Geri</button>
           <button class="btn" id="ileri" type="button">İleri</button>
           <button class="btn" id="bastan" type="button">Baştan</button>
         </div>
-      </div>
-    </header>
-
-    <section class="hat-bolum">
-      <div class="hat-ust">
-        <h2>Sipariş başına hat</h2>
-        <div class="lejant">Soluk istasyon bu kombinasyonda çalışmaz</div>
       </div>
       <div class="hat-kap">
         <div class="hat" id="hat"></div>
@@ -159,102 +133,96 @@
     </section>
 
     <div class="govde">
-      <section class="tezgah" id="tezgah"></section>
-      <aside class="kayit" id="kayit"></aside>
+      <section class="kart tezgah" id="tezgah"></section>
+      <aside class="kart talimat" id="talimat"></aside>
     </div>
-    <footer>Tonguç Akademi ve Doğrukaynak aynı hattı kullanır · entegratör iki siteyi de dinler</footer>
+    <footer>Açık noktalar karar verildikçe net istasyona dönüştürülür</footer>
   </div>
 
-  <script src="journey.js"></script>
+  <script src="scenarios.js"></script>
   <script>
-    const hat = document.getElementById("hat");
-    const tezgah = document.getElementById("tezgah");
-    const kayit = document.getElementById("kayit");
+    let scenarioId = Scenarios.list()[0].id;
     let step = -1;
 
-    function ctx() {
-      return {
-        scenario: document.querySelector('input[name="scenario"]:checked').value,
-        productType: document.querySelector('input[name="productType"]:checked').value,
-        payment: document.querySelector('input[name="payment"]:checked').value,
-        channel: document.querySelector('input[name="channel"]:checked').value,
-        mixedHasPackage: document.getElementById("mixedHasPackage").checked
-      };
+    const sekmeler = document.getElementById("sekmeler");
+    const hat = document.getElementById("hat");
+    const tezgah = document.getElementById("tezgah");
+    const talimat = document.getElementById("talimat");
+
+    function current() {
+      return Scenarios.get(scenarioId);
     }
 
-    function activeStations() {
-      return Journey.buildStations(ctx()).filter(s => s.active);
-    }
-
-    function syncUiState() {
-      const c = ctx();
-      document.getElementById("paketEk").hidden = c.productType !== "karisik";
-      document.getElementById("odemeSec").style.opacity = c.scenario === "aktivasyon" ? ".45" : "1";
+    function renderTabs() {
+      sekmeler.innerHTML = Scenarios.list().map((s) =>
+        `<button class="sekme ${s.id === scenarioId ? "aktif" : ""}" type="button" data-id="${s.id}">${s.short}</button>`
+      ).join("");
     }
 
     function render() {
-      syncUiState();
-      const all = Journey.buildStations(ctx());
-      const active = all.filter(s => s.active);
-      if (step >= active.length) step = active.length - 1;
-      hat.style.gridTemplateColumns = `repeat(${all.length}, minmax(92px, 1fr))`;
-      const current = step >= 0 ? active[step] : null;
-      hat.innerHTML = `<div class="hat-dolu" id="dolu"></div><div class="jeton" id="jeton">${current ? current.name : "hazır"}</div>` +
-        all.map(s => {
-          const idx = active.findIndex(a => a.id === s.id);
-          const cls = [
-            "ist",
-            s.active ? "" : "kapali",
-            current && s.id === current.id ? "aktif" : "",
-            s.active && idx > -1 && step > idx ? "gecti" : ""
-          ].join(" ");
-          return `<button class="ist-btn ${cls}" data-id="${s.id}" ${s.active ? "" : "disabled"} type="button">
-            <span class="dugum"></span><span class="ist-ad">${s.name}</span></button>`;
+      const s = current();
+      document.getElementById("senaryoEtiket").textContent = s.id;
+      document.getElementById("senaryoBaslik").textContent = s.title;
+      document.getElementById("senaryoOzet").textContent = s.summary;
+      if (step >= s.stations.length) step = s.stations.length - 1;
+
+      const st = s.stations;
+      const cur = step >= 0 ? st[step] : null;
+      hat.style.gridTemplateColumns = `repeat(${st.length}, minmax(96px, 1fr))`;
+      hat.innerHTML = `<div class="hat-dolu" id="dolu"></div><div class="jeton ${cur && cur.open ? "acik" : ""}" id="jeton">${cur ? cur.name : "hazır"}</div>` +
+        st.map((x, i) => {
+          const cls = ["ist", x.open ? "acik" : "", cur && i === step ? "aktif" : "", step > i ? "gecti" : ""].join(" ");
+          return `<button class="${cls}" type="button" data-i="${i}"><span class="dugum"></span><span class="ist-ad">${x.name}</span></button>`;
         }).join("");
 
-      const dolu = document.getElementById("dolu");
-      const jeton = document.getElementById("jeton");
-      const ratio = active.length <= 1 ? 0 : Math.max(0, step) / (active.length - 1);
-      dolu.style.width = step < 0 ? "0" : `calc(${ratio} * 88%)`;
-      const targetId = current ? current.id : all.find(s => s.active).id;
-      const btn = hat.querySelector(`[data-id="${targetId}"]`);
-      if (btn) jeton.style.left = (btn.offsetLeft + btn.offsetWidth / 2) + "px";
+      const ratio = st.length <= 1 ? 0 : Math.max(0, step) / (st.length - 1);
+      document.getElementById("dolu").style.width = step < 0 ? "0" : `calc(${ratio} * 84%)`;
+      const target = hat.querySelector(`[data-i="${step < 0 ? 0 : step}"]`);
+      if (target) document.getElementById("jeton").style.left = (target.offsetLeft + target.offsetWidth / 2) + "px";
 
-      if (!current) {
-        tezgah.innerHTML = `<div class="etiket">Tezgâh</div><h2>Yolculuk henüz başlamadı</h2><p>Senaryoyu seçip <b>Yolculuğu başlat</b> ile ilk istasyona geçin.</p>`;
+      if (!cur) {
+        tezgah.innerHTML = `<div class="etiket">İstasyon detayı</div><h2>Henüz başlamadı</h2><p class="ozet">Başlat ile ilk istasyona geçin. Açık noktalar amber renkte görünür.</p>`;
       } else {
-        const d = Journey.stationDetail(current.id, ctx());
-        tezgah.innerHTML = `<div class="sistem">${d.system}</div><h2>${d.title}</h2>
-          <div class="panolar"><div class="pano"><h3>Giren</h3><p>${d.input}</p></div>
-          <div class="ok">→</div><div class="pano"><h3>Çıkan</h3><p>${d.output}</p></div></div>`;
+        tezgah.innerHTML = `
+          <div class="sistem ${cur.open ? "acik" : ""}">${cur.system}</div>
+          <h2>${cur.name}</h2>
+          <div class="iki">
+            <div class="pano ${cur.open ? "acik" : ""}"><h3>Giren</h3><p>${cur.input}</p></div>
+            <div class="pano ${cur.open ? "acik" : ""}"><h3>Çıkan</h3><p>${cur.output}</p></div>
+          </div>`;
       }
 
-      const r = Journey.buildRecord(ctx(), step);
-      kayit.innerHTML = `<h2>Kayıt</h2><dl>
-        <dt>Müşteri</dt><dd>${r.musteri}</dd>
-        <dt>Kanal</dt><dd>${r.kanal}</dd>
-        <dt>Ürün</dt><dd>${r.urun}</dd>
-        <dt>Sipariş</dt><dd>${r.siparis}</dd>
-        <dt>Ödeme</dt><dd>${r.odeme}</dd>
-        <dt>Depo</dt><dd>${r.depo}</dd>
-        <dt>Fatura</dt><dd>${r.fatura}</dd>
-        <dt>Erişim</dt><dd>${r.erisim}</dd>
-        <dt>Athena</dt><dd>${r.athena}</dd>
-      </dl><p class="not">${r.stokNotu}</p>`;
+      talimat.innerHTML = `<div class="etiket">Uygulama talimatı taslağı</div><h2>${s.title}</h2>
+        <ol>${st.map((x, i) =>
+          `<li class="${i === step ? "aktif" : ""} ${x.open ? "acik" : ""}">${x.instruction}</li>`
+        ).join("")}</ol>`;
     }
 
-    document.querySelectorAll("input").forEach(el => el.addEventListener("change", () => { step = -1; render(); }));
+    sekmeler.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-id]");
+      if (!btn) return;
+      scenarioId = btn.dataset.id;
+      step = -1;
+      renderTabs();
+      render();
+    });
+    hat.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-i]");
+      if (!btn) return;
+      step = Number(btn.dataset.i);
+      render();
+    });
     document.getElementById("baslat").onclick = () => { step = 0; render(); };
-    document.getElementById("ileri").onclick = () => { const n = activeStations().length; if (step < n - 1) step++; else if (step < 0) step = 0; render(); };
+    document.getElementById("ileri").onclick = () => {
+      const n = current().stations.length;
+      if (step < 0) step = 0; else if (step < n - 1) step++;
+      render();
+    };
     document.getElementById("geri").onclick = () => { if (step > 0) step--; render(); };
     document.getElementById("bastan").onclick = () => { step = -1; render(); };
-    hat.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-id]");
-      if (!btn || btn.disabled) return;
-      const idx = activeStations().findIndex(s => s.id === btn.dataset.id);
-      if (idx >= 0) { step = idx; render(); }
-    });
     window.addEventListener("resize", render);
+
+    renderTabs();
     render();
   </script>
 </body>
